@@ -1,0 +1,173 @@
+ 1 -  # React + TypeScript + Vite
+        1 +  # FunWords 高考趣味背单词
+        2    
+        3 -  This template provides a minimal setup to get    
+          - React working in Vite with HMR and some ESLint    
+          - rules.
+        3 +  一个像素风格的高考词汇学习游戏，支持离线使用。   
+        4    
+        5 -  Currently, two official plugins are available:        
+        5 +  ## 功能特点
+        6    
+        7 -  - [@vitejs/plugin-react](https://github.com/vit       
+          - ejs/vite-plugin-react/blob/main/packages/plugin-       
+          - react) uses [Babel](https://babeljs.io/) for 
+          - Fast Refresh
+        8 -  - [@vitejs/plugin-react-swc](https://github.com       
+          - /vitejs/vite-plugin-react/blob/main/packages/plu       
+          - gin-react-swc) uses [SWC](https://swc.rs/) for         
+          - Fast Refresh
+        7 +  - 🎮 **三种题型**：选择题、拼写题、听音选词
+        8 +  - ❤️ **生命系统**：3条生命，答错扣血
+        9 +  - 🔥 **连击奖励**：连续答对有特效和额外生命
+       10 +  - 🎵 **音效反馈**：答对/答错音效，按钮点击音效        
+       11 +  - 🏆 **等级系统**：S/A/B/C 等级评价
+       12 +  - 💾 **离线存储**：IndexedDB 本地存储进度
+       13 +  - 🎨 **像素风格**：魂斗罗风格 8-bit 设计
+       14    
+       15 -  ## Expanding the ESLint configuration
+       15 +  ## 技术栈
+       16    
+       17 -  If you are developing a production application,       
+          -  we recommend updating the configuration to 
+          - enable type-aware lint rules:
+       17 +  - React 18 + TypeScript
+       18 +  - Vite
+       19 +  - Tailwind CSS
+       20 +  - shadcn/ui
+       21 +  - IndexedDB
+       22    
+       23 -  ```js
+       24 -  export default tseslint.config([
+       25 -    globalIgnores(['dist']),
+       26 -    {
+       27 -      files: ['**/*.{ts,tsx}'],
+       28 -      extends: [
+       29 -        // Other configs...
+       23 +  ## 本地运行
+       24    
+       25 -        // Remove tseslint.configs.recommended 
+          - and replace with this
+       26 -        
+          - ...tseslint.configs.recommendedTypeChecked,
+       27 -        // Alternatively, use this for stricter         
+          - rules
+       28 -        ...tseslint.configs.strictTypeChecked,
+       29 -        // Optionally, add this for stylistic 
+          - rules
+       30 -        ...tseslint.configs.stylisticTypeChecked,       
+       25 +  ```bash
+       26 +  # 安装依赖
+       27 +  npm install
+       28    
+       29 -        // Other configs...
+       30 -      ],
+       31 -      languageOptions: {
+       32 -        parserOptions: {
+       33 -          project: ['./tsconfig.node.json', 
+          - './tsconfig.app.json'],
+       34 -          tsconfigRootDir: import.meta.dirname,
+       35 -        },
+       36 -        // other options...
+       37 -      },
+       38 -    },
+       39 -  ])
+       29 +  # 启动开发服务器
+       30 +  npm run dev
+       31 +  
+       32 +  # 构建生产版本
+       33 +  npm run build
+       34    ```
+       35    
+       36 -  You can also install [eslint-plugin-react-x](ht       
+          - tps://github.com/Rel1cx/eslint-react/tree/main/p       
+          - ackages/plugins/eslint-plugin-react-x) and 
+          - [eslint-plugin-react-dom](https://github.com/Rel       
+          - 1cx/eslint-react/tree/main/packages/plugins/esli       
+          - nt-plugin-react-dom) for React-specific lint 
+          - rules:
+       36 +  ## 部署到 Vercel
+       37    
+       38 -  ```js
+       39 -  // eslint.config.js
+       40 -  import reactX from 'eslint-plugin-react-x'
+       41 -  import reactDom from 'eslint-plugin-react-dom'        
+       38 +  ### 方法一：通过 GitHub 连接（推荐）
+       39    
+       40 -  export default tseslint.config([
+       41 -    globalIgnores(['dist']),
+       42 -    {
+       43 -      files: ['**/*.{ts,tsx}'],
+       44 -      extends: [
+       45 -        // Other configs...
+       46 -        // Enable lint rules for React
+       47 -        reactX.configs['recommended-typescript'],       
+       48 -        // Enable lint rules for React DOM
+       49 -        reactDom.configs.recommended,
+       50 -      ],
+       51 -      languageOptions: {
+       52 -        parserOptions: {
+       53 -          project: ['./tsconfig.node.json', 
+          - './tsconfig.app.json'],
+       54 -          tsconfigRootDir: import.meta.dirname,
+       55 -        },
+       56 -        // other options...
+       57 -      },
+       58 -    },
+       59 -  ])
+       60 -  ```
+       40 +  1. **创建 GitHub 仓库**
+       41 +     ```bash
+       42 +     git init
+       43 +     git add .
+       44 +     git commit -m "Initial commit"
+       45 +     git branch -M main
+       46 +     ```
+       47 +  
+       48 +  2. **连接到 GitHub**
+       49 +     ```bash
+       50 +     git remote add origin 
+          + https://github.com/你的用户名/funwords.git
+       51 +     git push -u origin main
+       52 +     ```
+       53 +  
+       54 +  3. **部署到 Vercel**
+       55 +     - 访问 [vercel.com](https://vercel.com)
+       56 +     - 点击 "New Project"
+       57 +     - 选择你的 GitHub 仓库
+       58 +     - 点击 "Deploy"
+       59 +  
+       60 +  ### 方法二：通过 Vercel CLI
+       61 +  
+       62 +  1. **安装 Vercel CLI**
+       63 +     ```bash
+       64 +     npm i -g vercel
+       65 +     ```
+       66 +  
+       67 +  2. **登录并部署**
+       68 +     ```bash
+       69 +     vercel login
+       70 +     vercel
+       71 +     ```
+       72 +  
+       73 +  3. **按照提示完成部署**
+       74 +  
+       75 +  ## 游戏规则
+       76 +  
+       77 +  - 每轮 10 道题
+       78 +  - 答对 +1 分，答错 -1 分
+       79 +  - 3 条生命，生命归零游戏结束
+       80 +  - 连续答对 3 题显示特效
+       81 +  - 连续答对 5 题获得额外生命
+       82 +  - 可使用 2 次提示
+       83 +  
+       84 +  ## 浏览器支持
+       85 +  
+       86 +  - Chrome 90+
+       87 +  - Firefox 88+
+       88 +  - Safari 14+
+       89 +  - Edge 90+
+       90 +  
+       91 +  ## 许可证
+       92 +  
+       93 +  MIT
